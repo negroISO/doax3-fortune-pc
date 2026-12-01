@@ -23,7 +23,7 @@ voices and streamed music reach sceAudioOutOutput. Controller motion from SDL3
 gyroscope and accelerometer data is forwarded to the game's scePad motion fields
 (DualShock 4 / DualSense; not yet hardware-verified). Add-on folders the content
 scanner skips are logged with the reason (category, content id or duplicate
-label).
+label). Release history and the commits behind each build: [CHANGELOG.md](CHANGELOG.md).
 
 ## What you need
 
