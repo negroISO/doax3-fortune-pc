@@ -17,6 +17,14 @@ return. Volleyball and Pool Hopping have partial gameplay coverage. All 73
 installed DLC labels opened; every outfit, map and shader permutation has not
 been verified.
 
+Audio is implemented in this snapshot: libSceNgs2 and libSceAudiodec decode
+ATRAC9 and mix sampler voices into the audio render buffers, so menu effects,
+voices and streamed music reach sceAudioOutOutput. Controller motion from SDL3
+gyroscope and accelerometer data is forwarded to the game's scePad motion fields
+(DualShock 4 / DualSense; not yet hardware-verified). Add-on folders the content
+scanner skips are logged with the reason (category, content id or duplicate
+label).
+
 ## What you need
 
 | Input | Requirement |
@@ -96,9 +104,13 @@ Copying the VAM BepInEx plugin into this native application is not required.
 - Circle / confirm: Left Shift or Esc; Cross: Space or Enter.
 - Options / skip movie: F8; controller Options/Start is also supported.
 - Left stick: WASD; right stick/camera: arrows; d-pad: I/K/J/L.
-- Controller input uses SDL3. Saves/settings/cache live in user/; run logs and
-  regenerated linked images live in runtime/. Keep Fortune and Scarlet saves
-  in their separate repositories; there is no automatic cross-edition migration.
+- Controller input uses SDL3; on a motion-capable pad (DualShock 4, DualSense)
+  the gyroscope and accelerometer feed the game's motion controls, switched on
+  by the game and re-zeroed on reset or reconnect. THEORDER_PAD_MOTION_LOG=<n>
+  prints the sampled motion every n pad reads. Saves/settings/cache live in
+  user/; run logs and regenerated linked images live in runtime/. Keep Fortune
+  and Scarlet saves in their separate repositories; there is no automatic
+  cross-edition migration.
 - Back up user/ before changing builds. No saved game is included in Git.
 
 ## Validation and limits
@@ -111,8 +123,11 @@ These are tested-route measurements, not whole-game or other-GPU guarantees.
 
 See [validation.md](docs/validation.md) for evidence and limits.
 Remaining work includes complete GS streamout/COPY_DATA/water effects,
-exhaustive outfits/maps/Photo Paradise and broader activity testing. Sound
-playback was not verified in the latest session without a default audio device.
+exhaustive outfits/maps/Photo Paradise and broader activity testing. Audio was
+verified on the title, main menu and island scenes (effects, voices, streamed
+ATRAC9 music) on the test device; not every voice and effect path has been
+checked. Motion input is built but not yet verified on motion-capable hardware.
+Game speed at a 60 FPS presentation is unverified, so the launcher keeps 30 FPS.
 Native Linux / Steam Deck packages and a graphical installer are described in
 [Steam Deck setup](docs/steamdeck.md). Actual Deck gameplay remains unverified.
 

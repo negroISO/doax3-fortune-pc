@@ -80,8 +80,10 @@ test10 and pre-fix/invalid diagnostic runs are excluded from gameplay passes.
 
 Unverified/incomplete: full scored volleyball; successful full/partner hopping;
 best-time climbing score/payout; every DLC outfit/Photo Paradise/map/character/
-angle; complete geometry streamout/COPY_DATA/splash fidelity; audio playback
-in the session with no default audio device; actual Steam Deck gameplay.
+angle; complete geometry streamout/COPY_DATA/splash fidelity; every audio
+voice/effect path (title, main menu and island audio were verified after the
+libSceNgs2/libSceAudiodec implementation); controller motion on motion-capable
+hardware; game speed at a 60 FPS presentation; actual Steam Deck gameplay.
 
 The screenshots in this repository are selected original captures from these
 tests. Full raw logs, private saves, linked guest images, dumps and caches are
