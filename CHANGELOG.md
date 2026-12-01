@@ -17,6 +17,8 @@ Changes since the 2026-10-26 package:
 
 Commits: 25cd6bb audio: implement libSceNgs2 + libSceAudiodec (decoder + mixer) · 890ed05 content: log skipped add-ons · 04e6925 ngs2: fix log_lock self-deadlock in Audiodec create; DeleteDecoder NID · 0491fe0 ngs2: Audiodec Decode/Delete receive the ctrl pointer in arg2 · bdab955 pad: implement motion sensor (SDL gyro + accelerometer) for scePad · 92db607 ngs2: honor per-port volume, return the stored matrix, add param diagnostics (#7) · 6ce9936 docs: describe audio, add-on logging and motion sensor changes · 9016e1f gpu: THEORDER_HEADLESS=1 renders to offscreen images without a window · fe4c267 packaging: record the audio, motion and headless fixes in the Steam Deck package manifest · ce6cab6 packaging: refuse a GPU build tree configured without the path map · 0ef6321 Source hygiene: drop tool-name references from the notes, the FSR patch trailer and the ignore list
 
+After the package: 90e53e2 gpu: THEORDER_HEADLESS_DUMP captures presented frames offscreen (creating `<dir>/trigger` writes `<dir>/frame_<n>.bmp`; shows which scene a scripted headless run reached). Build-host tooling only.
+
 ## Native Windows candidate — 2026-12-01
 
 Release [windows-native-2026.12.01](https://github.com/negroISO/doax3-fortune-pc/releases/tag/windows-native-2026.12.01) · source [beac7c4](https://github.com/negroISO/doax3-fortune-pc/tree/beac7c47de5b9f6e37496ce2387af7dcfbc12cb6) · host `doax3-fortune.exe`
