@@ -2,6 +2,21 @@
 
 Releases are published under [Releases](https://github.com/negroISO/doax3-fortune-pc/releases). Each entry lists the host build, the source commit, what changed and the commits it contains. Game data is never included in a release.
 
+## Current main after the 2026-12-02 releases
+
+- **Audio.** `35b582f` honours waveform block repeat counts (including endless
+  ambience loops), reapplies skip samples on every pass, and enables
+  `THEORDER_NGS2_PARAMS=2` as a real log level. This targets the beach-ambience
+  dropout in [issue #7](https://github.com/negroISO/doax3-fortune-pc/issues/7);
+  it still needs a reporter retest.
+- **Launchers.** Windows and native Linux launchers accept `--fps 30|60|0` and
+  `--flip-rate 0|1`, making the 60 FPS route visible instead of requiring manual
+  environment edits. The Linux launcher selects the bundled SDL3 PulseAudio
+  backend by default (PipeWire compatibility) and accepts `--audio-driver` as
+  an override.
+- **Diagnostics.** Audio stream failures are counted in the end-of-run report
+  and written to stdout as well as stderr.
+
 ## Native Steam Deck candidate — 2026-12-02
 
 Release [steamdeck-native-2026.12.02](https://github.com/negroISO/doax3-fortune-pc/releases/tag/steamdeck-native-2026.12.02) · source [75ed1b7](https://github.com/negroISO/doax3-fortune-pc/tree/75ed1b7c0cde73f91e55b3132bb4eb751efc16fb) · host `theorder-probe` (Linux x86-64)

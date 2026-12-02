@@ -28,6 +28,10 @@ def main():
     parser.add_argument('--neural', choices=('0', '1'), default=None, help='override saved NR enable state')
     parser.add_argument('--prefer-neural', action='store_true', help='enable NR on first setup, then respect saved choices')
     parser.add_argument('--nr-strength', type=float, default=None, help='override saved NR strength (0..1)')
+    parser.add_argument('--fps', choices=('30', '60', '0'), default='30',
+                        help='presentation cap: 30 (default), 60, or 0 for uncapped')
+    parser.add_argument('--flip-rate', choices=('0', '1'), default=None,
+                        help='override the guest vblank flip rate; 60/uncapped defaults to 0')
     parser.add_argument('--timeout', type=int, default=0)
     parser.add_argument('--prepare-only', action='store_true')
     parser.add_argument('--check', action='store_true', help='validate paths/version without creating game images')
@@ -36,6 +40,7 @@ def main():
         parser.error('this entry point is Windows-only; see docs/building.md for native Linux status')
     if args.timeout < 0 or (args.nr_strength is not None and not 0 <= args.nr_strength <= 1):
         parser.error('timeout must be nonnegative and NR strength must be between0 and1')
+    flip_rate = args.flip_rate if args.flip_rate is not None else ('0' if args.fps in ('60', '0') else '1')
     config_file = ROOT / 'local.json'
     config = json.loads(config_file.read_text()) if config_file.exists() else {}
     def location(option, key, fallback):
@@ -123,8 +128,8 @@ def main():
         env.update(THEORDER_GAME_DIR=str(game), THEORDER_DATA_DIR=str(image),
                    THEORDER_USER_DIR=str(user), THEORDER_GPU_USER_DIR=str(user),
                    THEORDER_CONFIG=str(graphics),
-                   THEORDER_ASYNC_SHADERS='1', THEORDER_FPS_LIMIT='30', THEORDER_VBLANK_HZ='60',
-                   THEORDER_FLIP_RATE='1', THEORDER_NATIVE_LIBRARIES='libSceFiber,ulobjmgr,libSceUlt',
+                   THEORDER_ASYNC_SHADERS='1', THEORDER_FPS_LIMIT=args.fps, THEORDER_VBLANK_HZ='60',
+                   THEORDER_FLIP_RATE=flip_rate, THEORDER_NATIVE_LIBRARIES='libSceFiber,ulobjmgr,libSceUlt',
                    THEORDER_NEURAL=selected_neural,
                    THEORDER_NR_GUIDES_ONLY='0', THEORDER_OBJECT_MOTION='1',
                    THEORDER_FILE_TRACE='0')
@@ -144,11 +149,12 @@ def main():
                    '--user',str(user),'--timeout',str(args.timeout)]
         print(PROFILE['name']+'; Circle=Left Shift/Esc, Cross=Space/Enter, Options=F8', flush=True)
         print('Saves/cache: '+str(user)+'; logs: '+str(logs), flush=True)
-        print('Native 30 FPS; Insert opens live graphics controls. Settings: '+str(graphics), flush=True)
+        print('Native '+('uncapped' if args.fps == '0' else args.fps+' FPS')+'; Insert opens live graphics controls. Settings: '+str(graphics), flush=True)
         with (logs/'stdout.log').open('wb') as out, (logs/'stderr.log').open('wb') as err:
             code = subprocess.call(command, cwd=ROOT/'source', env=env, stdout=out, stderr=err)
         (logs/'result.json').write_text(json.dumps({'exit_code':code,'command':command,
-            'host_sha256':digest(exe),'linked_sha256':digest(linked),'neural':selected_neural}, indent=2)+'\n')
+            'host_sha256':digest(exe),'linked_sha256':digest(linked),'neural':selected_neural,
+            'fps_limit':args.fps,'flip_rate':flip_rate}, indent=2)+'\n')
         return code
 
 

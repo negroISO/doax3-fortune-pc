@@ -55,6 +55,12 @@ def main():
     parser.add_argument('--game-dir', type=Path)
     parser.add_argument('--modules-dir', type=Path)
     parser.add_argument('--data-dir', type=Path)
+    parser.add_argument('--fps', choices=('30', '60', '0'), default='30',
+                        help='presentation cap: 30 (default), 60, or 0 for uncapped')
+    parser.add_argument('--flip-rate', choices=('0', '1'), default=None,
+                        help='override the guest vblank flip rate; 60/uncapped defaults to 0')
+    parser.add_argument('--audio-driver', default=None,
+                        help='SDL audio driver (the bundled build uses PulseAudio; PipeWire compatibility works)')
     parser.add_argument('--timeout', type=int, default=0)
     parser.add_argument('--prepare-only', action='store_true')
     parser.add_argument('--self-check', action='store_true')
@@ -67,15 +73,17 @@ def main():
         return 0
     if args.timeout < 0:
         parser.error('timeout must be nonnegative')
+    flip_rate = args.flip_rate if args.flip_rate is not None else ('0' if args.fps in ('60', '0') else '1')
     exe = APP / 'bin/theorder-probe'
     if not exe.is_file() or exe.open('rb').read(4) != b'\x7fELF':
         raise RuntimeError('The native Linux runtime is missing. Extract the complete application archive.')
     env = dict(os.environ)
     env['LD_LIBRARY_PATH'] = str(APP / 'lib')
     env.update(THEORDER_NEURAL='0', THEORDER_UPSCALER='none', THEORDER_OBJECT_MOTION='0',
-               THEORDER_ASYNC_SHADERS='1', THEORDER_FPS_LIMIT='30', THEORDER_VBLANK_HZ='60',
-               THEORDER_FLIP_RATE='1', THEORDER_NATIVE_LIBRARIES='libSceFiber,ulobjmgr,libSceUlt',
+               THEORDER_ASYNC_SHADERS='1', THEORDER_FPS_LIMIT=args.fps, THEORDER_VBLANK_HZ='60',
+               THEORDER_FLIP_RATE=flip_rate, THEORDER_NATIVE_LIBRARIES='libSceFiber,ulobjmgr,libSceUlt',
                THEORDER_FILE_TRACE='0', SDL_APP_ID=PROFILE['slug'])
+    env['SDL_AUDIO_DRIVER'] = args.audio_driver or 'pulse'
     for name in ('THEORDER_PAD_FILE', 'THEORDER_PAD_REPLAY', 'THEORDER_RESTART_COMMAND',
                  'THEORDER_NR_DUMP_TRIGGER', 'THEORDER_CAPTURE_TRIGGER', 'THEORDER_FRAME_DUMP_TRIGGER'):
         env.pop(name, None)

@@ -79,6 +79,11 @@ The paths are remembered in ignored local.json. Subsequent starts only need:
 .\Launch-DOAX3-Fortune.cmd
 ```
 
+For a 60 FPS presentation, append `--fps 60`. The launcher then follows the
+game's own every-vblank flip request instead of forcing every other vblank;
+`--fps 0` removes the presentation cap. Game speed at 60 FPS is still a
+user-test item, so 30 FPS remains the default.
+
 For a fresh machine, see the [clean-checkout checklist](docs/portability.md).
 PKGs need separate extraction; the compiler, Vulkan driver and three system
 modules are also required. No private server, other game-port checkout or
@@ -87,8 +92,8 @@ existing save/cache is needed.
 Use **Launch-DOAX3-Fortune-NR.cmd** only after completing the optional
 [neural-rendering setup](docs/neural-rendering.md). Both launchers use this
 repository's user/ saves and persistent cache. Defaults are native 1920×1080,
-async shaders, 30 FPS and normal 60 Hz guest vblank. **No frame generation or
-60 FPS gameplay hack.** Open **Insert / R3+L2** for live DLSS/NR, sharpening and
+async shaders, 30 FPS and normal 60 Hz guest vblank; `--fps 60` is available.
+**No frame generation or frame-time interpolation.** Open **Insert / R3+L2** for live DLSS/NR, sharpening and
 output resolution controls, saved in **user/graphics.ini**.
 [Graphics menu and adapter update instructions](docs/graphics-menu.md).
 A different scene or

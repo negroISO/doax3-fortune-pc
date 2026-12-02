@@ -32,6 +32,17 @@ This one-time Desktop setup follows SteamOS's normal non-Steam application
 workflow; later launches use Gaming Mode. See
 [Valve's Desktop FAQ](https://help.steampowered.com/en/faqs/view/671A-4453-E8D2-323C/).
 
+For a one-off 60 FPS presentation in Desktop Mode, run:
+
+```bash
+DOAX3-Fortune/Launch-DOAX3.sh --fps 60
+```
+
+The native package's SDL3 build uses the PulseAudio backend, which works with
+SteamOS/Deck and most PipeWire setups through PulseAudio compatibility. If a
+distribution needs a different SDL driver, `--audio-driver NAME` passes it to
+SDL; audio stream failures are reported in the run log.
+
 ## Transfer your game data
 
 Public app archives contain no PS4 games, DLC, firmware, saves or shader caches.

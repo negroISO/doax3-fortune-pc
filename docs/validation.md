@@ -83,8 +83,9 @@ best-time climbing score/payout; every DLC outfit/Photo Paradise/map/character/
 angle; complete geometry streamout/COPY_DATA/splash fidelity; every audio
 voice/effect path (title, main menu and island audio were verified after the
 libSceNgs2/libSceAudiodec implementation; the per-port routing behind the volume
-sliders was checked with a headless level run, not by ear, and the beach ambience
-dropping out after a while is still open in Fortune issue #7); controller motion on motion-capable
+sliders was checked with a headless level run, not by ear; current main also
+honours looping waveform blocks for beach ambience, but that fix still needs a
+user retest from issue #7); controller motion on motion-capable
 hardware; game speed at a 60 FPS presentation; actual Steam Deck gameplay.
 
 The screenshots in this repository are selected original captures from these
