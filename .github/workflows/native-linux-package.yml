@@ -46,7 +46,9 @@ jobs:
           (profile / "content.bin").write_bytes(
               struct.pack("<8s5I", b"G3CONT01", 3, 0, 0, 0, 0)
           )
-          (profile / "patches.bin").write_bytes(b"")
+          (profile / "patches.bin").write_bytes(
+              struct.pack("<8sQQ", b"G3PATCH2", 0, 0)
+          )
           PY
           echo "DOAX3_BUILD_ROOT=$workspace" >> "$GITHUB_ENV"
           echo "DOAX3_OUTPUT=$RUNNER_TEMP/doax3-release" >> "$GITHUB_ENV"
