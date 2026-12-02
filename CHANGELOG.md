@@ -19,6 +19,19 @@ Commits: 25cd6bb audio: implement libSceNgs2 + libSceAudiodec (decoder + mixer) 
 
 After the package: 90e53e2 gpu: THEORDER_HEADLESS_DUMP captures presented frames offscreen (creating `<dir>/trigger` writes `<dir>/frame_<n>.bmp`; shows which scene a scripted headless run reached). Build-host tooling only.
 
+## Native Windows candidate — 2026-12-02
+
+Release [windows-native-2026.12.02](https://github.com/negroISO/doax3-fortune-pc/releases/tag/windows-native-2026.12.02) · source [766a3fc](https://github.com/negroISO/doax3-fortune-pc/tree/766a3fc) · host `doax3-fortune.exe`
+
+Same package layout as the 2026-12-01 candidate (prebuilt host, repository source, portable launch tools, MSYS2 CLANG64 runtime DLLs with `SOURCES.txt`), rebuilt with the audio routing fix.
+
+- **Audio routing.** Every sampler voice is routed through its seven output ports like NGS2: port volume × level matrix into the patched bus (submixer, reverb, mastering) or the system mix, busses in dependency order, only the ports the rack has. The previous mixer kept one matrix per voice, multiplied all port volumes together and copied unbound ports to the output at full volume, which is why the Voice and Music sliders did nothing, matrices for different ports overwrote each other (crackles) and several voices came out several times too loud ([Fortune issue #7](https://github.com/negroISO/doax3-fortune-pc/issues/7)).
+- **Levels.** Flat +3.5 dB makeup on the game's own gain structure (`THEORDER_NGS2_PCM_GAIN` / `THEORDER_NGS2_AT9_GAIN`, default 1.5) instead of ×3 / ×0.5; a headless scripted run through title and menus peaks at −11 dBFS with no clipping.
+- **Diagnostics.** `THEORDER_NGS2_PARAMS=1` logs volume, matrix, port-matrix and patch writes in full; `=2` adds per-grain level and routing lines and lifts the block log bound. `GetPortInfo`/`GetMatrixInfo` return the stored values.
+- Still open: beach ambience dropping out after a while (needs a `THEORDER_NGS2_PARAMS=2` log from the moment it stops); quieter voices during beach activities (please confirm with this build).
+
+Commits: cb8933c ngs2: log port matrices, patches, callbacks and unbounded stream blocks · 766a3fc ngs2: route voices through their output ports (volume, matrix, patch) like NGS2
+
 ## Native Windows candidate — 2026-12-01
 
 Release [windows-native-2026.12.01](https://github.com/negroISO/doax3-fortune-pc/releases/tag/windows-native-2026.12.01) · source [beac7c4](https://github.com/negroISO/doax3-fortune-pc/tree/beac7c47de5b9f6e37496ce2387af7dcfbc12cb6) · host `doax3-fortune.exe`
