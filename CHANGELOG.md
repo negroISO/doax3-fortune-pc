@@ -2,6 +2,12 @@
 
 Releases are published under [Releases](https://github.com/negroISO/doax3-fortune-pc/releases). Each entry lists the host build, the source commit, what changed and the commits it contains. Game data is never included in a release.
 
+## Native Steam Deck candidate — 2026-12-02
+
+Release [steamdeck-native-2026.12.02](https://github.com/negroISO/doax3-fortune-pc/releases/tag/steamdeck-native-2026.12.02) · source [75ed1b7](https://github.com/negroISO/doax3-fortune-pc/tree/75ed1b7c0cde73f91e55b3132bb4eb751efc16fb) · host `theorder-probe` (Linux x86-64)
+
+The 2026-12-01 package rebuilt with the audio routing fix (see the Windows candidate above); same layout, bundler and checks (verify-package.py, isolated Vulkan check, GLIBC ≤ 2.34, no build-machine paths). Linux audio was only exercised through the build machine's silent backend; the routing itself was validated on the Windows build.
+
 ## Native Steam Deck candidate — 2026-12-01
 
 Release [steamdeck-native-2026.12.01](https://github.com/negroISO/doax3-fortune-pc/releases/tag/steamdeck-native-2026.12.01) · source [0ef6321](https://github.com/negroISO/doax3-fortune-pc/tree/0ef632119becc5eb99df217e7050d598e926eb23) · host `theorder-probe` (Linux x86-64)
