@@ -716,8 +716,11 @@ static ABI int32_t ngs2_voice_control(uint64_t handle, const void *list) {
         }
         if (voice && params_log && (id & 0xffffff00u) == 0x30000000u && id != 0x30000000u) { /* other mastering params: gain, limiter, output... */
             uint32_t w[4] = { 0, 0, 0, 0 }; safe_copy(w, p + 8, size >= 24 ? 16 : 8);
+            float f0 = 0.0f, f1 = 0.0f;
+            memcpy(&f0, &w[0], sizeof f0);
+            memcpy(&f1, &w[1], sizeof f1);
             printf("Ngs2: param %s MASTERING id=%x words=%08x %08x %08x %08x (f0=%.3f f1=%.3f)\n", voice_id(voice), id, w[0], w[1], w[2], w[3],
-                   (double)*(const float *)&w[0], (double)*(const float *)&w[1]);
+                   (double)f0, (double)f1);
         }
         if (voice && id == 0x6u && size >= 12) { /* voice event: payload 0 starts playing, anything else stops */
             uint32_t ev = 0;

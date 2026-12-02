@@ -21,6 +21,8 @@ Release updates:
   an override.
 - **Diagnostics.** Audio stream failures are counted in the end-of-run report
   and written to stdout as well as stderr.
+- **Linux build.** The NGS2 parameter log no longer depends on GCC-rejected
+  type-punning, so the native package builds with `-Werror`.
 
 ## Native Steam Deck candidate — 2026-12-02
 
