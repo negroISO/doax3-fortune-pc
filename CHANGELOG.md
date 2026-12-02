@@ -23,6 +23,8 @@ Release updates:
   and written to stdout as well as stderr.
 - **Linux build.** The NGS2 parameter log no longer depends on GCC-rejected
   type-punning, so the native package builds with `-Werror`.
+- **Linux package.** `share/patches.bin` now contains the required 24-byte
+  `G3PATCH2` header instead of an empty file.
 
 ## Native Steam Deck candidate — 2026-12-02
 
