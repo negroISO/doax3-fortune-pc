@@ -4,6 +4,11 @@ Releases are published under [Releases](https://github.com/negroISO/doax3-fortun
 
 ## Current main after the 2026-12-02 releases
 
+Release updates:
+
+- [Native Windows candidate — 2026-12-02.1](https://github.com/negroISO/doax3-fortune-pc/releases/tag/windows-native-2026.12.02.1)
+- [Native Steam Deck candidate — 2026-12-02.1](https://github.com/negroISO/doax3-fortune-pc/releases/tag/steamdeck-native-2026.12.02.1)
+
 - **Audio.** `35b582f` honours waveform block repeat counts (including endless
   ambience loops), reapplies skip samples on every pass, and enables
   `THEORDER_NGS2_PARAMS=2` as a real log level. This targets the beach-ambience
