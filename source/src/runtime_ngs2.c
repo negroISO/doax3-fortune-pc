@@ -755,9 +755,9 @@ static ABI int32_t ngs2_voice_state(uint64_t handle, void *out, uint64_t size) {
     if (voice) voice->last_state_size = (uint32_t)size;
     if (out && size && size <= 256) safe_zero(out, (size_t)size);
     if (out && size >= 4) { const uint32_t f = voice_flag_bits(voice); if (f) safe_copy_out(out, &f, 4); }
-    /* Streaming-voice state is 0x38 bytes; +8 the game copies as decoded progress. statemode reports
+    /* Streaming-voice state is 0x30 or 0x38 bytes; +8 the game copies as decoded progress. statemode reports
      * the sampler's real decoded-sample count so the stream loop advances. */
-    if (voice && clock_enabled && out && size == 56) {
+    if (voice && clock_enabled && out && size >= 48) {
         if (state_mode == 1) {
             uint64_t addr = 0, user = 0, dec = 0, size_bytes = 0; uint32_t queued = 0;
             pthread_mutex_lock(&lock);

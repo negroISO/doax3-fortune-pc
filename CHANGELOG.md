@@ -25,6 +25,8 @@ Release updates:
   type-punning, so the native package builds with `-Werror`.
 - **Linux package.** `share/patches.bin` now contains the required 24-byte
   `G3PATCH2` header instead of an empty file.
+- **NGS2 state.** `sceNgs2VoiceGetState` now fills 48-byte state requests as
+  well as 56-byte requests.
 
 ## Native Steam Deck candidate — 2026-12-02
 
