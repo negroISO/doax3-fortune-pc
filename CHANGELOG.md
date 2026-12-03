@@ -31,6 +31,11 @@ Release updates:
 - **Standard sampler state.** Rack `0x1000` now uses the documented 48-byte
   sampler layout: flags, envelope, peak, decoded samples, decoded bytes, user
   data, and waveform address.
+- **Standard sampler parameters.** The runtime now accepts the standard
+  sampler setup, waveform-block, exit-loop, and related parameter IDs
+  (`0x10000000`–`0x10000005`) in addition to the custom sampler IDs
+  (`0x40010000`–`0x40010005`). This targets game dumps that use the standard
+  sampler rack rather than the custom sampler rack.
 
 ## Native Steam Deck candidate — 2026-12-02
 

@@ -575,7 +575,7 @@ static ABI int32_t ngs2_voice_control(uint64_t handle, const void *list) {
         if (!safe_copy(head, p, 8)) break;
         uint16_t size = head[0]; int16_t next = (int16_t)head[1]; uint32_t id = (uint32_t)head[2] | ((uint32_t)head[3] << 16);
         ++params;
-        if (voice && id == 0x40010001u && size >= 32) { /* sampler AddWaveformBlocks: { head, data, flags, numBlocks, aBlock } */
+        if (voice && (id == 0x40010001u || id == 0x10000001u) && size >= 32) { /* sampler AddWaveformBlocks: { head, data, flags, numBlocks, aBlock } */
             uint64_t ptrs[4];
             if (safe_copy(ptrs, p, 32)) {
                 uint32_t fl_nb[2]; memcpy(fl_nb, (const char *)ptrs + 16, 8);
@@ -601,12 +601,13 @@ static ABI int32_t ngs2_voice_control(uint64_t handle, const void *list) {
                 }
             }
         }
-        if (voice && (id & 0xffff0000u) == 0x40010000u && id != 0x40010000u && id != 0x40010001u) {
+        if (voice && ((id & 0xffff0000u) == 0x40010000u || (id & 0xffff0000u) == 0x10000000u) &&
+            id != 0x40010000u && id != 0x40010001u && id != 0x10000000u && id != 0x10000001u) {
             /* other sampler params: waveform address (02), frame offset (03), exit loop (04: finish the current pass),
                pitch ratio (05: the game writes 1.0 to every voice), envelope, distortion, ... none of which change the
                decoded samples at the values the game uses */
             uint32_t w[2] = { 0, 0 }; safe_copy(w, p + 8, 8);
-            if (id == 0x40010004u) {
+            if (id == 0x40010004u || id == 0x10000004u) {
                 pthread_mutex_lock(&lock);
                 Samp *sp = samp_get(voice);
                 if (sp && sp->count) sp->q[sp->head % 16].exit_loop = 1;
@@ -618,7 +619,7 @@ static ABI int32_t ngs2_voice_control(uint64_t handle, const void *list) {
                 if (k < 16 && seen_n[k]++ < 4) { seen_id[k] = id; printf("Ngs2: param %s SAMPLER id=%x size=%u words=%08x %08x\n", voice_id(voice), id, size, w[0], w[1]); }
             }
         }
-        if (voice && id == 0x40010000u && size >= 24) { /* sampler setup: waveform type, channels, rate, ATRAC9 config (big-endian u32) */
+        if (voice && (id == 0x40010000u || id == 0x10000000u) && size >= 24) { /* sampler setup: waveform type, channels, rate, ATRAC9 config (big-endian u32) */
             uint32_t f[4] = { 0, 0, 0, 0 };
             if (safe_copy(f, p + 8, 16)) {
                 pthread_mutex_lock(&lock);
