@@ -68,6 +68,7 @@ typedef struct {
      * destination (param 0x5; none = the system output). Matrices (param 0x1) are level tables
      * per id: rows = input channels, columns = destination channels. */
     float pvol[8];
+    float pvol_cur[8];   /* smoothed toward pvol to avoid clicks when the game changes a port volume */
     int8_t pmatrix[8];
     uint8_t any_bound;     /* the game bound at least one port to a matrix */
     uint64_t pdest[8];
@@ -112,7 +113,7 @@ static uint32_t state_flags_override;
 static int state_mode = 1;         /* mix sampler voices into the render buffer */
 static int clock_enabled = 1;
 static uint32_t grain_samples = 256;
-static float pcm_gain = 1.5f, at9_gain = 1.5f;   /* +3.5 dB makeup on the game's own gain structure */
+static float pcm_gain = 1.25f, at9_gain = 1.25f;  /* +1.9 dB makeup on the game's own gain structure */
 static int params_log;   /* THEORDER_NGS2_PARAMS=1: change log of volume/matrix/block/stream state (issue #7) */
 static RackObj *rack_list[32];
 static int rack_count;
@@ -221,7 +222,7 @@ static Samp *samp_get(Obj *v) {
     if (!v->samp) {
         Samp *s = v->samp = calloc(1, sizeof(Samp));
         if (s) {
-            for (int p = 0; p < 8; ++p) { s->pvol[p] = 1.0f; s->pmatrix[p] = -1; }
+            for (int p = 0; p < 8; ++p) { s->pvol[p] = s->pvol_cur[p] = 1.0f; s->pmatrix[p] = -1; }
         }
     }
     return v->samp;
@@ -349,7 +350,10 @@ static void samp_route(Obj *v, const float *buf, int ch, uint32_t frames, float 
     int ports = 8;
     if (rack && rack->kind == K_RACK && (((const RackObj *)rack)->max_ports & 0x100u)) ports = ((const RackObj *)rack)->max_ports & 0xffu ? (int)(((const RackObj *)rack)->max_ports & 0xffu) : 1;
     for (int p = 0; p < ports; ++p) {
-        const float gain = s->pvol[p];
+        const float target = s->pvol[p];
+        const float start = s->pvol_cur[p];
+        const float delta = target - start;
+        float gain = start;
         if (gain == 0.0f) continue;
         float *out = mix;
         Obj *dest = s->pdest[p] ? as_obj(s->pdest[p], K_VOICE) : NULL;
@@ -372,6 +376,7 @@ static void samp_route(Obj *v, const float *buf, int ch, uint32_t frames, float 
         for (uint32_t f = 0; f < frames; ++f) {
             const float *in = buf + (size_t)f * ch;
             float *o = out + (size_t)f * 8;
+            gain = start + delta * ((float)(f + 1) / (float)frames);
             for (int c = 0; c < ch; ++c) {
                 const float sample = in[c] * gain;
                 if (mtx) { for (uint32_t k2 = 0; k2 < cols; ++k2) o[k2] += sample * mtx[(size_t)c * cols + k2]; }
@@ -379,6 +384,7 @@ static void samp_route(Obj *v, const float *buf, int ch, uint32_t frames, float 
                 else if (c < 8) o[c] += sample;
             }
         }
+        s->pvol_cur[p] = target;
     }
 }
 

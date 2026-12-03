@@ -7,8 +7,8 @@ and shaders to Vulkan.
 
 ## Downloads
 
-- [Windows x64 candidate](https://github.com/negroISO/doax3-fortune-pc/releases/tag/windows-native-2026.12.02.5) includes a prebuilt host. Open **Assets** and download the ZIP.
-- [Steam Deck native candidate](https://github.com/negroISO/doax3-fortune-pc/releases/tag/steamdeck-native-2026.12.02.5) includes a Desktop Mode installer. Open **Assets** and download the TAR.GZ or ZIP.
+- [Windows x64 candidate](https://github.com/negroISO/doax3-fortune-pc/releases/tag/windows-native-2026.12.03.1) includes a prebuilt host. Open **Assets** and download the ZIP.
+- [Steam Deck native candidate](https://github.com/negroISO/doax3-fortune-pc/releases/tag/steamdeck-native-2026.12.03.1) includes a Desktop Mode installer. Open **Assets** and download the TAR.GZ or ZIP.
 
 Both candidates require your own matching game data and system modules. [All prereleases](https://github.com/negroISO/doax3-fortune-pc/releases)
 
@@ -31,8 +31,9 @@ voices and streamed music reach sceAudioOutOutput. Voices are routed through the
 output ports the way NGS2 does it (port volume, level matrix, patch into the
 submixer/reverb/mastering busses), which is what the in-game volume sliders and the
 per-scene levels depend on. `THEORDER_NGS2_PARAMS=1` logs the game's volume, matrix
-and patch writes; `THEORDER_NGS2_PCM_GAIN` / `THEORDER_NGS2_AT9_GAIN` scale the
-sampler output (default 1.5). Controller motion from SDL3
+and patch writes; port-volume changes are ramped within each render grain.
+`THEORDER_NGS2_PCM_GAIN` / `THEORDER_NGS2_AT9_GAIN` scale the
+sampler output (default 1.25). Controller motion from SDL3
 gyroscope and accelerometer data is forwarded to the game's scePad motion fields
 (DualShock 4 / DualSense; not yet hardware-verified). Add-on folders the content
 scanner skips are logged with the reason (category, content id or duplicate

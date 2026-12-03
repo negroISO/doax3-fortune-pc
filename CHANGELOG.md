@@ -2,14 +2,25 @@
 
 Releases are published under [Releases](https://github.com/negroISO/doax3-fortune-pc/releases). Each entry lists the host build, the source commit, what changed and the commits it contains. Game data is never included in a release.
 
-## Current main after the 2026-12-02 releases
+## Current main after the 2026-12-02.5 releases
 
 Release updates:
 
+- [Native Windows candidate — 2026-12-03.1](https://github.com/negroISO/doax3-fortune-pc/releases/tag/windows-native-2026.12.03.1)
+- [Native Steam Deck candidate — 2026-12-03.1](https://github.com/negroISO/doax3-fortune-pc/releases/tag/steamdeck-native-2026.12.03.1)
 - [Native Windows candidate — 2026-12-02.1](https://github.com/negroISO/doax3-fortune-pc/releases/tag/windows-native-2026.12.02.1)
 - [Native Windows candidate — 2026-12-02.5](https://github.com/negroISO/doax3-fortune-pc/releases/tag/windows-native-2026.12.02.5)
 - [Native Steam Deck candidate — 2026-12-02.5](https://github.com/negroISO/doax3-fortune-pc/releases/tag/steamdeck-native-2026.12.02.5)
 
+- **Audio.** NGS2 output-port volume changes are now ramped across the render
+  grain instead of stepping from one sample to the next. This targets the click
+  and hold-to-adjust crackle in [issue #7](https://github.com/negroISO/doax3-fortune-pc/issues/7).
+- **Levels.** The default PCM and ATRAC9 makeup gain is reduced from 1.5 to
+  1.25 (about +1.9 dB), lowering overall game loudness without changing the
+  in-game Voice/SFX/Music balance.
+- **Tests.** The Windows DMA-barrier fixture no longer redefines runtime
+  symbols already supplied by the shared GPU test stubs, so the full C/C++ and
+  Python test suite builds and runs again.
 - **Audio.** `35b582f` honours waveform block repeat counts (including endless
   ambience loops), reapplies skip samples on every pass, and enables
   `THEORDER_NGS2_PARAMS=2` as a real log level. This targets the beach-ambience
