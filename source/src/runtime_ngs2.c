@@ -771,11 +771,25 @@ static ABI int32_t ngs2_voice_state(uint64_t handle, void *out, uint64_t size) {
             if (params_log && ++state_log % (params_log >= 2 ? 10 : 60) == 0)
                 printf("Ngs2: state %s count=%u decoded=%llu bytes=%llu head=%llx flags=%x\n", voice_id(voice), queued,
                        (unsigned long long)dec, (unsigned long long)size_bytes, (unsigned long long)addr, voice_flag_bits(voice));
-            safe_copy_out((char *)out + 8, &addr, 8);
-            safe_copy_out((char *)out + 0x10, &dec, 8);
-            safe_copy_out((char *)out + 0x18, &size_bytes, 8);
-            safe_copy_out((char *)out + 0x20, &user, 8);
-            safe_copy_out((char *)out + 0x28, &queued, 4);
+            const uint32_t rack_id = voice->parent ? ((const Obj *)voice->parent)->id : 0u;
+            if (rack_id == 0x1000u) {
+                /* Standard sampler state: flags, envelope, peak, decoded samples,
+                 * decoded bytes, user data, waveform address. */
+                float env = 1.0f, peak = 0.0f;
+                if (voice->samp) peak = voice->samp->peak;
+                safe_copy_out((char *)out + 4, &env, sizeof env);
+                safe_copy_out((char *)out + 8, &peak, sizeof peak);
+                safe_copy_out((char *)out + 0x10, &dec, 8);
+                safe_copy_out((char *)out + 0x18, &size_bytes, 8);
+                safe_copy_out((char *)out + 0x20, &user, 8);
+                safe_copy_out((char *)out + 0x28, &addr, 8);
+            } else {
+                safe_copy_out((char *)out + 8, &addr, 8);
+                safe_copy_out((char *)out + 0x10, &dec, 8);
+                safe_copy_out((char *)out + 0x18, &size_bytes, 8);
+                safe_copy_out((char *)out + 0x20, &user, 8);
+                safe_copy_out((char *)out + 0x28, &queued, 4);
+            }
         } else {
             uint64_t decoded = (uint64_t)render_grains * grain_samples;
             safe_copy_out((char *)out + 8, &decoded, 8);

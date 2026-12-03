@@ -28,6 +28,9 @@ Release updates:
   `G3PATCH2` header instead of an empty file.
 - **NGS2 state.** `sceNgs2VoiceGetState` now fills 48-byte state requests as
   well as 56-byte requests.
+- **Standard sampler state.** Rack `0x1000` now uses the documented 48-byte
+  sampler layout: flags, envelope, peak, decoded samples, decoded bytes, user
+  data, and waveform address.
 
 ## Native Steam Deck candidate — 2026-12-02
 
