@@ -7,8 +7,8 @@ Releases are published under [Releases](https://github.com/negroISO/doax3-fortun
 Release updates:
 
 - [Native Windows candidate — 2026-12-02.1](https://github.com/negroISO/doax3-fortune-pc/releases/tag/windows-native-2026.12.02.1)
-- [Native Windows candidate — 2026-12-02.4](https://github.com/negroISO/doax3-fortune-pc/releases/tag/windows-native-2026.12.02.4)
-- [Native Steam Deck candidate — 2026-12-02.4](https://github.com/negroISO/doax3-fortune-pc/releases/tag/steamdeck-native-2026.12.02.4)
+- [Native Windows candidate — 2026-12-02.5](https://github.com/negroISO/doax3-fortune-pc/releases/tag/windows-native-2026.12.02.5)
+- [Native Steam Deck candidate — 2026-12-02.5](https://github.com/negroISO/doax3-fortune-pc/releases/tag/steamdeck-native-2026.12.02.5)
 
 - **Audio.** `35b582f` honours waveform block repeat counts (including endless
   ambience loops), reapplies skip samples on every pass, and enables
